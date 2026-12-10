@@ -1,0 +1,22 @@
+services:
+  web:
+    build: .
+    container_name: containerlab_web
+    ports:
+      - "5000:5000"
+    depends_on:
+      - redis
+    volumes:
+      - notes_data:/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: containerlab_redis
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+volumes:
+  notes_data:
+  redis_data:
