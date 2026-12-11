@@ -1,3 +1,4 @@
+
 services:
   web:
     build: .
@@ -20,3 +21,4 @@ services:
 volumes:
   notes_data:
   redis_data:
+

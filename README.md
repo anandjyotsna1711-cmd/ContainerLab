@@ -75,3 +75,35 @@ The application uses named Docker volumes to preserve data.
 ## Author
 
 Built as part of Week 3 - Docker Containerization.
+
+## Continuous Integration and Deployment
+
+ContainerLab uses GitHub Actions to automate its CI/CD pipeline.
+
+### Workflow
+
+The workflow runs automatically on pushes and pull requests to the main branch.
+
+It performs the following steps:
+
+1. Checks out the repository.
+2. Sets up Python 3.12 and installs dependencies.
+3. Runs automated application tests.
+4. Validates the Docker Compose configuration.
+5. Builds the Docker image.
+6. Starts containers and performs an HTTP smoke test.
+7. Optionally publishes the Docker image to Docker Hub.
+
+### Repository Secrets
+
+Docker Hub publishing uses GitHub Actions repository secrets:
+
+- DOCKERHUB_USERNAME
+- DOCKERHUB_TOKEN
+
+Credentials are never stored in the source code.
+
+### Workflow Location
+
+.github/workflows/ci-cd.yml
+
