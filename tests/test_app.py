@@ -14,6 +14,10 @@ class ContainerLabTests(unittest.TestCase):
 
         self.db_patch = patch.object(app_module, "DATABASE", self.db_path)
         self.db_patch.start()
+
+        self.makedirs_patch = patch("app.app.os.makedirs")
+        self.makedirs_patch.start()
+
         app_module.initialize_database()
 
         self.redis_patch = patch.object(
@@ -25,6 +29,7 @@ class ContainerLabTests(unittest.TestCase):
 
     def tearDown(self):
         self.redis_patch.stop()
+        self.makedirs_patch.stop()
         self.db_patch.stop()
         self.temp_dir.cleanup()
 
@@ -59,4 +64,3 @@ class ContainerLabTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
